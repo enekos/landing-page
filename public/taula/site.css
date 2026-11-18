@@ -424,32 +424,6 @@ kbd{
 @keyframes rowin{from{opacity:0}to{opacity:1}}
 
 /* ------------------------------------------------------------------
-   Video
------------------------------------------------------------------- */
-.video{background:var(--fog-2);padding:clamp(56px,8vw,110px) 0}
-.video .wrap{display:grid;gap:36px}
-.video .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
-@media (max-width:800px){.video .head{grid-template-columns:1fr}}
-.video-frame{
-  position:relative;border-radius:14px;overflow:hidden;background:var(--w-bg);aspect-ratio:16/9;
-  box-shadow:0 0 0 1px rgba(0,0,0,.4),0 30px 60px -20px rgba(16,18,24,.45);
-}
-.video-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
-.video-ph{
-  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  color:var(--w-text-2);
-  background:
-    radial-gradient(60% 80% at 50% 110%,rgba(91,141,239,.22),transparent 70%),
-    radial-gradient(circle at 1px 1px,rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/22px 22px,var(--w-bg);
-}
-.video-ph .play{
-  width:76px;height:76px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;
-  box-shadow:0 12px 30px -8px rgba(0,0,0,.6);
-}
-.video-ph .play svg{width:26px;height:26px;margin-left:4px}
-.video-ph p{font-size:.95rem;color:var(--w-text-3)}
-
-/* ------------------------------------------------------------------
    Showcase (sticky)
 ------------------------------------------------------------------ */
 .show{padding:clamp(64px,9vw,130px) 0 0}
@@ -828,7 +802,7 @@ footer.site .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 .note{display:block;line-height:1.55}.note b{display:block;margin-bottom:4px}
 .stage-only .win[data-state="edit"],.stage-only .win[data-state="query"]{aspect-ratio:16/9}
 /* grid items must be allowed to shrink below their content (pre blocks, tables, the window) */
-.wrap > *,.two > *,.sec .head > *,.mcp .wrap > *,.faq .wrap > *,.price-s .wrap > *,.hero .wrap > *,.video .head > *,.show-grid > *,.cards > *,.docs .wrap > *,.strip > *,.req > *{min-width:0}
+.wrap > *,.two > *,.sec .head > *,.mcp .wrap > *,.faq .wrap > *,.price-s .wrap > *,.hero .wrap > *,.show-grid > *,.cards > *,.docs .wrap > *,.strip > *,.req > *{min-width:0}
 /* Small screens: scale the whole window uniformly (zoom keeps every px value in proportion),
    drop the sidebar, and lay the body out as two columns so main does not land in a 0px track. */
 @media (max-width:900px){

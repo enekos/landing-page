@@ -168,7 +168,7 @@ const homeItems = [
   },
   {
     cluster: "signal", label: "instagram", kind: "entry",
-    href: "https://instagram.com/arcaizante", lines: ["@arcaizante — the analog half"],
+    href: "https://instagram.com/arcaizante", lines: ["@arcaizante"],
   },
   {
     cluster: "signal", label: "x", kind: "entry",

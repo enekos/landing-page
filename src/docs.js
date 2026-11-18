@@ -1,4 +1,5 @@
 import { dossiers } from "./projects.js";
+import { BIDALI_DMG } from "./apps.js";
 
 const GROUPS = [
   ["apps", "Mac apps"],
@@ -94,11 +95,12 @@ export const docs = [
       ["Move off Postman", "Import Postman collections and environments (pm.* scripts are translated), OpenAPI, Insomnia, HAR, .http files or a pasted curl."],
     ],
     start: [
-      { t: "bidali is free. Leave your email below and you'll get the download when it's ready." },
+      { t: "bidali is free. Download the disk image and drag bidali into Applications." },
+      { t: "The first time you open it, macOS says it can't check the app. Go to System Settings → Privacy & Security and click Open Anyway." },
       { t: "Open an existing Bruno collection folder, or import one from Postman, OpenAPI or curl." },
       { t: "Run the whole collection from a terminal or CI:", code: "bidali run . --env staging --reporter junit" },
     ],
-    cta: early("bidali", "Get it free when it's ready"),
+    cta: { href: BIDALI_DMG, label: "Download bidali", download: true },
     how: [
       ["Byte for byte with Bruno", "A request edited here and in Bruno produces the same text. The test suite checks the round trip."],
       ["Scripts on JavaScriptCore", "bru, req, res, test and expect run inside the app. A script that loops forever is stopped after 60 seconds."],
@@ -272,7 +274,7 @@ const copyIcon = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" str
 
 const ctaHTML = (c) => c.early !== undefined
   ? `<a class="btn btn-ink" href="/?early=${c.early}" data-early="${c.early}">${c.label}</a>`
-  : `<a class="btn btn-ink" href="${c.href}"${c.out ? ' target="_blank" rel="noreferrer"' : ""}>${c.label}</a>`;
+  : `<a class="btn btn-ink" href="${c.href}"${c.download ? " download" : ""}${c.out ? ' target="_blank" rel="noreferrer"' : ""}>${c.label}</a>`;
 
 function page(d) {
   return `

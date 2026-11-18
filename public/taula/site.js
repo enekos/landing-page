@@ -129,11 +129,4 @@
     });
     glowHost.addEventListener('pointerleave', function(){ glowHost.classList.remove('lit'); });
   }
-
-  // Product video: show it once the file actually loads; otherwise keep the placeholder.
-  var v = document.getElementById('demo'), ph = document.getElementById('demo-ph');
-  if (v && ph){
-    v.addEventListener('loadedmetadata', function(){ v.hidden = false; ph.hidden = true; });
-    ph.addEventListener('click', function(){ v.hidden = false; v.play && v.play().catch(function(){ v.hidden = true; }); });
-  }
 })();

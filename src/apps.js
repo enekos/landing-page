@@ -8,6 +8,8 @@ const GRAD = `<defs><linearGradient id="appg" x1="0" y1="0" x2="1" y2="1"><stop 
 const icon = (inner) =>
   `<svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true">${GRAD}<rect width="64" height="64" rx="15" fill="url(#appg)"/>${inner}</svg>`;
 
+export const BIDALI_DMG = "/bidali/bidali-0.1.0.dmg";
+
 export const apps = [
   {
     slug: "lemazain",
@@ -63,6 +65,7 @@ export const apps = [
     requires: "macOS 14+",
     replaces: "Bruno, Postman",
     href: null,
+    download: BIDALI_DMG,
     tour: bidaliTour,
     icon: icon(`<path d="M47 17 15 30.5l12.6 4.9L32.5 48z" fill="#fff"/><path d="M47 17 27.6 35.4" stroke="url(#appg)" stroke-width="3" stroke-linecap="round"/>`),
   },

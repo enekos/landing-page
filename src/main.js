@@ -113,7 +113,7 @@ app.innerHTML = `
             <div><dt>Similar to</dt><dd>${a.replaces}</dd></div>
           </dl>
           <div class="cta-row">
-            <a class="btn btn-ink" href="/?early=${a.slug}" data-early="${a.slug}">${a.free ? "Get it free when it's ready" : "Ask for early access"}</a>
+            ${a.download ? `<a class="btn btn-ink" href="${a.download}" download>Download free</a>` : `<a class="btn btn-ink" href="/?early=${a.slug}" data-early="${a.slug}">Ask for early access</a>`}
             ${a.href ? `<a class="btn btn-ghost" href="${a.href}">Full tour ${arrow}</a>` : ""}
           </div>
           <p class="etym">${a.etym}</p>
