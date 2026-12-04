@@ -26,6 +26,9 @@ const folderIndex = () => ({
 
 export default defineConfig({
   plugins: [folderIndex()],
+  build: {
+    rolldownOptions: { input: ["index.html", "handbook/index.html"] },
+  },
   server: {
     proxy: {
       "/api/early-access": { target: "http://localhost:8787" },
