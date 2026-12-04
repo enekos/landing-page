@@ -1,25 +1,377 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#F3F4F6" />
-    <meta name="description" content="I'm Eneko, a software engineer in Barcelona. I make four small Mac apps (lemazain, Taula, adar and bidali) for Kubernetes, databases, pull requests and HTTP APIs, and I look after two free encyclopedias: gizapedia.org in Basque and ikusmira.org in Spanish." />
-    <meta property="og:title" content="Eneko Sarasola" />
-    <meta property="og:description" content="A few Mac apps I made for my own work, and two encyclopedias I write and look after. Software engineer in Barcelona." />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f7f7f0" />
+    <title>Hirusta — Eneko Sarasola’s open-source workbench</title>
+    <meta
+      name="description"
+      content="Explore Eneko Sarasola’s open-source Rust, Svelte and terminal tools, two encyclopedias and experiments in analog film."
+    />
     <meta property="og:type" content="website" />
-    <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=DM+Sans:wght@400..600&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@0;1&family=Geist:wght@400..700&display=swap">
-    <title>Eneko Sarasola</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <meta property="og:title" content="Hirusta — Small tools. Open code." />
+    <meta
+      property="og:description"
+      content="A field guide to the open-source work of Eneko Sarasola, a Basque software engineer in Barcelona."
+    />
+    <link rel="icon" href="/field/clover.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/field/clover.png" />
+    <link
+      rel="preload"
+      href="/fonts/bricolage.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/src/workbench.css" />
+    <script type="module" src="/src/workbench.js"></script>
     <script src="/early-access.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="frame masthead-inner">
+        <a class="brand" href="#top" aria-label="Hirusta home"
+          ><img
+            src="/field/clover.png"
+            width="36"
+            height="36"
+            alt=""
+          />hirusta<span>.</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#projects">Projects</a>
+          <a href="#notes">Field notes</a>
+          <a
+            class="github-nav"
+            href="https://github.com/enekos"
+            aria-label="GitHub"
+            ><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .68-.22 2.2.82A7.8 7.8 0 0 1 8 3.84c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.27.83 2.15 0 3.08-1.87 3.76-3.66 3.96.29.25.55.74.55 1.49v2.19c0 .22.14.46.55.38A8 8 0 0 0 8 0Z"
+              /></svg
+            ><span>GitHub</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="frame hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="signal" aria-hidden="true"></span>Eneko Sarasola’s
+            workbench
+          </p>
+          <h1 id="hero-title">Small tools.<br /><em>Open code.</em></h1>
+          <p class="intro">
+            Kaixo, I’m Eneko, a Basque software engineer in Barcelona. I make
+            web frameworks, languages, and tools for the terminal.
+          </p>
+          <a class="primary" href="#projects"
+            ><span class="index-icon" aria-hidden="true"></span>Explore
+            projects</a
+          >
+        </div>
+        <figure class="terminal" aria-labelledby="terminal-caption">
+          <div class="terminal-stage" data-view="full">
+            <div class="plot-corners" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="ruler" aria-hidden="true"></div>
+            <div class="terminal-art">
+              <img
+                src="/field/terminal.webp"
+                alt="Cobalt-blue portable field computer with orange keys and a pixelated clover on its screen."
+                width="1254"
+                height="1254"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+          <figcaption class="terminal-bar">
+            <span id="terminal-caption"
+              ><span class="crosshair" aria-hidden="true"></span>Field
+              terminal</span
+            >
+            <div
+              class="view-switch"
+              aria-label="Illustration detail"
+              role="group"
+              hidden
+            >
+              <button type="button" data-view="full" aria-pressed="true">
+                Full
+              </button>
+              <button type="button" data-view="screen" aria-pressed="false">
+                Screen
+              </button>
+              <button type="button" data-view="keys" aria-pressed="false">
+                Keys
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <div class="frame">
+          <div class="section-top">
+            <div>
+              <p class="eyebrow">
+                <span class="pinned" aria-hidden="true"></span>Pinned on GitHub
+              </p>
+              <h2 id="projects-title">Project index<span>.</span></h2>
+            </div>
+            <div
+              class="filters"
+              role="group"
+              aria-label="Filter projects by language"
+              hidden
+            >
+              <button type="button" data-language="all" aria-pressed="true">
+                All <span>6</span>
+              </button>
+              <button type="button" data-language="Rust" aria-pressed="false">
+                Rust
+              </button>
+              <button type="button" data-language="Shell" aria-pressed="false">
+                Shell
+              </button>
+              <button type="button" data-language="Svelte" aria-pressed="false">
+                Svelte
+              </button>
+            </div>
+          </div>
+          <p class="sr-only" aria-live="polite" id="project-status"></p>
+          <div class="cards">
+            <article class="card sky" data-language="Rust">
+              <a href="https://github.com/enekos/sutegi">
+                <div class="plate">
+                  <span>Web framework</span
+                  ><img
+                    src="/field/sutegi.webp"
+                    width="512"
+                    height="512"
+                    alt="An anvil folded into a Penrose triangle, with a hammer on top."
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>sutegi</h3>
+                  <span class="language">Rust</span>
+                  <p>
+                    A web framework built from Rust’s standard library. Agents
+                    can discover and call its routes and tools at runtime.
+                  </p>
+                </div>
+              </a>
+            </article>
+            <article class="card peach" data-language="Rust">
+              <a href="https://github.com/enekos/zin">
+                <div class="plate">
+                  <span>Formal verification</span
+                  ><img
+                    src="/field/zin.webp"
+                    width="512"
+                    height="512"
+                    alt="A key passes through the impossible triangular shackle of a padlock."
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>zin</h3>
+                  <span class="language">Rust</span>
+                  <p>
+                    Write a system’s behavior in words. Zin explores every
+                    reachable state and turns the specification into tests.
+                  </p>
+                </div>
+              </a>
+            </article>
+            <article class="card mint" data-language="Rust">
+              <a href="https://github.com/enekos/affected">
+                <div class="plate">
+                  <span>Change analysis</span
+                  ><img
+                    src="/field/affected.webp"
+                    width="512"
+                    height="512"
+                    alt="Three audio plugs merge into two rectangular rails."
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>affected</h3>
+                  <span class="language">Rust</span>
+                  <p>
+                    Trace a Git diff through TypeScript imports to see which
+                    entry points it reaches and which tests to run.
+                  </p>
+                </div>
+              </a>
+            </article>
+            <article class="card rose" data-language="Shell">
+              <a href="https://github.com/enekos/herdr-quick-actions">
+                <div class="plate">
+                  <span>Terminal navigation</span
+                  ><img
+                    src="/field/herdr.webp"
+                    width="512"
+                    height="512"
+                    alt="Mechanical keys form a staircase that climbs back to its starting point."
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>herdr-quick-actions</h3>
+                  <span class="language">Shell</span>
+                  <p>
+                    A fuzzy picker for tabs, panes, and workspaces in herdr. The
+                    actions you use most rise to the top.
+                  </p>
+                </div>
+              </a>
+            </article>
+            <article class="card lavender" data-language="Svelte">
+              <a href="https://github.com/enekos/osagai">
+                <div class="plate">
+                  <span>Interface components</span
+                  ><img
+                    src="/field/osagai.webp"
+                    width="512"
+                    height="512"
+                    alt="Three studded building blocks join in an impossible triangular loop."
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>osagai</h3>
+                  <span class="language">Svelte</span>
+                  <p>
+                    A dependency-free Svelte 5 kit for forms, menus, dialogs,
+                    and tables. CSS variables set the theme.
+                  </p>
+                </div>
+              </a>
+            </article>
+            <article class="card yellow" data-language="Rust">
+              <a href="https://github.com/enekos/thinking-os-core">
+                <div class="plate">
+                  <span>Knowledge graph</span
+                  ><img
+                    src="/field/thinking.webp"
+                    width="512"
+                    height="512"
+                    alt="A wireframe cube whose ball joints can switch from front to back."
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3>thinking-os-core</h3>
+                  <span class="language">Rust</span>
+                  <p>
+                    A personal knowledge graph that connects notes, commits, and
+                    pull requests. An LLM keeps the links up to date.
+                  </p>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div class="browse-more">
+            <a
+              class="text-link"
+              href="https://github.com/enekos?tab=repositories"
+              >All repositories on GitHub</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="notes" id="notes" aria-labelledby="notes-title">
+        <div class="frame">
+          <p class="eyebrow">
+            <span class="signal" aria-hidden="true"></span>Field notes
+          </p>
+          <h2 id="notes-title">Away from the terminal<span>.</span></h2>
+          <div class="notebook">
+            <div class="reading" id="enc">
+              <h3>Two encyclopedias</h3>
+              <p>
+                I help keep two free reference works for the humanities and
+                social sciences, written by hand in Basque and Spanish.
+              </p>
+              <a href="https://gizapedia.org"
+                ><strong>Gizapedia</strong><span>Euskara</span></a
+              >
+              <a href="https://ikusmira.org"
+                ><strong>Ikusmira</strong><span>Español</span></a
+              >
+            </div>
+            <div class="darkroom" id="film">
+              <h3>In the darkroom</h3>
+              <p>
+                I shoot and develop film. Here’s how light leaves a mark on a
+                frame.
+              </p>
+              <div class="filmstrip" data-process="load" aria-hidden="true">
+                <div class="negative">
+                  <img
+                    src="/field/clover.png"
+                    alt=""
+                    width="144"
+                    height="144"
+                  />
+                </div>
+              </div>
+              <div
+                class="film-steps"
+                aria-label="Film process"
+                role="group"
+                hidden
+              >
+                <button type="button" data-step="load" aria-pressed="true">
+                  Load
+                </button>
+                <button type="button" data-step="expose" aria-pressed="false">
+                  Expose
+                </button>
+                <button type="button" data-step="develop" aria-pressed="false">
+                  Develop
+                </button>
+                <button type="button" data-step="fix" aria-pressed="false">
+                  Fix
+                </button>
+              </div>
+              <p id="film-caption" aria-live="polite">
+                In the dark, the silver halide crystals wait for light.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="frame footer-inner">
+        <div>
+          <a class="brand" href="#top"
+            ><img
+              src="/field/clover.png"
+              width="36"
+              height="36"
+              alt=""
+            />hirusta<span>.</span></a
+          >
+          <p>Hirusta means clover in Basque.</p>
+        </div>
+        <nav aria-label="More from Eneko">
+          <a href="/handbook/#apps">App tours &amp; docs</a
+          ><a href="mailto:enekos@duck.com">Email Eneko</a
+          ><a href="https://github.com/enekos">GitHub</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

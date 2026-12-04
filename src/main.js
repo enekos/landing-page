@@ -32,7 +32,7 @@ app.innerHTML = `
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="${NAME}, top of page">${mark}<span>Eneko Sarasola</span></a>
+    <a class="brand" href="/" aria-label="Hirusta home">${mark}<span>Eneko Sarasola</span></a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#apps">Apps</a><a href="#bikote">bikote</a><a href="#archives">Archives</a><a href="#docs">Docs</a><a href="#contact">Contact</a><a href="https://github.com/enekos" target="_blank" rel="noopener">GitHub</a>
     </nav>
